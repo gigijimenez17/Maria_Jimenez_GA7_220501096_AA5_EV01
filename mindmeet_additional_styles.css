@@ -1,0 +1,339 @@
+/*
+===============================================
+MINDMEET - ESTILOS ADICIONALES
+Estilos para indicador de estado de API y mejoras
+===============================================
+*/
+
+/* ====== INDICADOR DE ESTADO DE API ====== */
+.api-status {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position: relative;
+}
+
+/* Estado: Conectando */
+.status-dot.connecting {
+    background: #f59e0b;
+    animation: pulse-orange 2s infinite;
+}
+
+/* Estado: Conectado */
+.status-dot.connected {
+    background: #10b981;
+    animation: pulse-green 2s infinite;
+}
+
+/* Estado: Advertencia */
+.status-dot.warning {
+    background: #f59e0b;
+}
+
+/* Estado: Error */
+.status-dot.error {
+    background: #ef4444;
+    animation: pulse-red 2s infinite;
+}
+
+.status-text {
+    font-size: 13px;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+/* Animaciones del status dot */
+@keyframes pulse-green {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes pulse-orange {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+    }
+}
+
+@keyframes pulse-red {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+}
+
+/* ====== BOTÓN DE CERRAR SESIÓN ====== */
+.logout-btn {
+    background: #fef2f2;
+    border: 2px solid #fecaca;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    transform: translateY(-1px);
+}
+
+.logout-btn i {
+    margin-right: 5px;
+}
+
+/* ====== MEJORAS VISUALES PARA FORMULARIOS ====== */
+.form-input:focus {
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ====== INDICADOR DE CARGA EN BOTONES ====== */
+.btn.loading::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.btn.loading {
+    color: transparent;
+    position: relative;
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ====== ANIMACIÓN SLIDE OUT ====== */
+@keyframes slideOut {
+    from { 
+        transform: translateX(0); 
+        opacity: 1; 
+    }
+    to { 
+        transform: translateX(100%); 
+        opacity: 0; 
+    }
+}
+
+/* ====== MEJORAS RESPONSIVE PARA API STATUS ====== */
+@media (max-width: 768px) {
+    .api-status {
+        bottom: 10px;
+        right: 10px;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+    
+    .status-dot {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .status-text {
+        font-size: 11px;
+    }
+}
+
+/* ====== ESTILOS PARA TABS DE NAVEGACIÓN MEJORADOS ====== */
+.nav-tab {
+    position: relative;
+}
+
+.nav-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #6366f1;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-tab.active::after {
+    width: 80%;
+}
+
+/* ====== MEJORAS PARA CAMPOS DE FORMULARIO ====== */
+.form-input.error {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ====== TRANSICIONES SUAVES ====== */
+* {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 200ms;
+    transition-timing-function: ease-in-out;
+}
+
+button, a, input {
+    transition: all 0.3s ease;
+}
+
+/* ====== MEJORAS DE ACCESIBILIDAD ====== */
+*:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+input:focus-visible,
+.nav-tab:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* ====== ESTILOS PARA MODO OSCURO (OPCIONAL) ====== */
+@media (prefers-color-scheme: dark) {
+    /* Descomenta estas líneas si quieres soporte para modo oscuro
+    body {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1e293b 100%);
+    }
+    
+    .container {
+        background: rgba(30, 41, 59, 0.95);
+    }
+    
+    .auth-card {
+        background: #1e293b;
+        border-color: #334155;
+    }
+    */
+}
+
+/* ====== ANIMACIÓN DE ENTRADA PARA PANTALLAS ====== */
+.screen {
+    animation-duration: 0.4s;
+    animation-fill-mode: both;
+}
+
+.screen.active {
+    animation-name: fadeInUp;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 30px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* ====== MEJORAS PARA NOTIFICACIONES ====== */
+.notification {
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+}
+
+.notification-success::before,
+.notification-error::before,
+.notification-warning::before,
+.notification-info::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 12px 0 0 12px;
+}
+
+.notification-success::before { background: #10b981; }
+.notification-error::before { background: #ef4444; }
+.notification-warning::before { background: #f59e0b; }
+.notification-info::before { background: #3b82f6; }
+
+/* ====== ESTADO DISABLED PARA BOTONES ====== */
+.btn:disabled,
+.btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* ====== MEJORA VISUAL PARA ENLACES ====== */
+.auth-link {
+    position: relative;
+    display: inline-block;
+}
+
+.auth-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #6366f1;
+    transition: width 0.3s ease;
+}
+
+.auth-link:hover::after {
+    width: 100%;
+}
+
+/* ====== SCROLL SUAVE ====== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ====== ESTILOS PARA IMPRESIÓN ====== */
+@media print {
+    .api-status,
+    .notification,
+    .nav-tabs,
+    .logout-btn {
+        display: none !important;
+    }
+    
+    .container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+}
+
+/* ====== FIN DE ESTILOS ADICIONALES ====== */
